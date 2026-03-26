@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" preserveAspectRatio="none">
+  <!-- Sky blue water -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4bd6ff"/>
+      <stop offset="50%" stop-color="#00e6ff"/>
+      <stop offset="100%" stop-color="#ccffff"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" fill="url(#bg)"/>
+  
+  <!-- Distant dark turquoise corals/hills -->
+  <path d="M0 120 Q 30 100, 60 115 T 130 110 T 200 120 L 200 200 L 0 200 Z" fill="#00c3cd"/>
+  <path d="M0 140 Q 40 120, 80 135 T 160 125 T 200 140 L 200 200 L 0 200 Z" fill="#00d9e6"/>
+
+  <!-- Midground sandy cyan hills -->
+  <path d="M0 150 Q 50 140, 100 155 T 200 145 L 200 200 L 0 200 Z" fill="#66f0ff"/>
+  <path d="M0 165 Q 40 155, 100 165 T 200 155 L 200 200 L 0 200 Z" fill="#99f5ff"/>
+
+  <!-- Foreground vibrant corals (Left) -->
+  <!-- Yellow/Orange base -->
+  <path d="M-20 220 Q 10 140, 40 160 T 70 200 Z" fill="#ffeb99"/>
+  <!-- Pink branches -->
+  <path d="M-10 210 Q 15 130, 30 150 T 50 200 Z" fill="#ffb3cc"/>
+  <path d="M20 200 Q 30 140, 45 160 L 50 200 Z" fill="#ff99bb"/>
+  <!-- Darker pink -->
+  <path d="M0 200 Q 10 150, 20 165 L 25 200 Z" fill="#ff6699"/>
+
+  <!-- Foreground vibrant corals (Right) -->
+  <!-- Light yellow/green base -->
+  <path d="M220 220 Q 180 130, 150 160 T 120 200 Z" fill="#b3ffcc"/>
+  <!-- Pink branches -->
+  <path d="M210 210 Q 170 120, 140 150 T 125 200 Z" fill="#ffb3cc"/>
+  <path d="M190 200 Q 160 135, 135 155 L 140 200 Z" fill="#ff99bb"/>
+  <path d="M175 200 Q 155 155, 145 165 L 160 200 Z" fill="#ff6699"/>
+
+  <!-- Bubbles & Plankton -->
+  <circle cx="20" cy="50" r="2" fill="#fff" opacity="0.6"/>
+  <circle cx="40" cy="110" r="1.5" fill="#fff" opacity="0.4"/>
+  <circle cx="160" cy="80" r="2.5" fill="#fff" opacity="0.5"/>
+  <circle cx="120" cy="40" r="1.5" fill="#fff" opacity="0.4"/>
+  <circle cx="80" cy="130" r="2" fill="#fff" opacity="0.6"/>
+  <circle cx="180" cy="140" r="1.5" fill="#fff" opacity="0.5"/>
+  
+  <!-- Extra details: tiny fish silhouettes in background -->
+  <ellipse cx="60" cy="60" rx="3" ry="1.5" fill="#0099cc" opacity="0.5"/>
+  <polygon points="57,60 54,58 54,62" fill="#0099cc" opacity="0.5"/>
+  
+  <ellipse cx="140" cy="90" rx="2.5" ry="1" fill="#0099cc" opacity="0.4"/>
+  <polygon points="142.5,90 145,89 145,91" fill="#0099cc" opacity="0.4"/>
+</svg>

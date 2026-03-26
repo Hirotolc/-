@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>カニ育成ゲーム</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="game-container">
+    
+    <!-- Title Screen -->
+    <main id="screen-title" class="screen active title-screen">
+      <div class="title-logo">
+        <ul class="bubbles title-bubbles">
+          <li style="left: 20%; animation-duration: 4s;"></li>
+          <li style="left: 80%; animation-duration: 3s;"></li>
+        </ul>
+        <img src="img/crab_lv1_normal.svg" alt="Crab" class="idle-anim title-crab">
+        <h1 class="title-text">カニ育成ゲーム</h1>
+        <p class="title-sub">〜 進化と冒険の海へ 〜</p>
+      </div>
+      <div class="title-buttons">
+        <button id="btn-start" class="action-btn adventure title-btn">はじめる</button>
+        <button id="btn-reset" class="action-btn title-btn title-btn-reset" style="display: none;">データを消して最初から</button>
+      </div>
+    </main>
+
+    <!-- Main Screen -->
+    <main id="screen-main" class="screen main-layout">
+      
+      <!-- Top Status Overlay -->
+      <div class="status-overlay">
+        <div class="badge">Lv.<span id="ui-level">1</span> (<span id="ui-generation">1</span>代)</div>
+        <div class="bars">
+          <div class="bar-wrapper">
+            <span class="icon">❤️</span>
+            <div class="bar-container mini"><div id="bar-hp" class="bar-fill hp" style="width: 100%;"></div><span class="bar-text" id="ui-hp-text">10/10</span></div>
+          </div>
+          <div class="bar-wrapper">
+            <span class="icon">⭐</span>
+            <div class="bar-container mini"><div id="bar-exp" class="bar-fill exp" style="width: 0%;"></div><span class="bar-text" id="ui-exp-text">0/100</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Huge Play Area -->
+      <div class="crab-stage">
+        <ul class="bubbles">
+          <li style="left: 10%; animation-duration: 4s; animation-delay: 0s;"></li>
+          <li style="left: 30%; animation-duration: 3s; animation-delay: 1s;"></li>
+          <li style="left: 50%; animation-duration: 5s; animation-delay: 2s;"></li>
+          <li style="left: 70%; animation-duration: 4s; animation-delay: 0.5s;"></li>
+          <li style="left: 90%; animation-duration: 3.5s; animation-delay: 1.5s;"></li>
+        </ul>
+        <div id="crab-container" class="crab-sprite-wrapper">
+          <img id="crab-image" src="" alt="カニ" class="crab-sprite idle-anim">
+        </div>
+        <div id="damage-text-container"></div>
+        
+        <!-- Logs overlaid on stage bottom -->
+        <div id="log-overlay" class="log-overlay">
+          <ul id="log-list"><li>カニが誕生した！</li></ul>
+        </div>
+      </div>
+
+      <!-- Compact Bottom Action Dock -->
+      <nav class="action-dock">
+        <button id="action-food" class="dock-btn"><img src="img/icon_food.svg" class="icon-img"><span>エサ</span></button>
+        <button id="action-adventure" class="dock-btn"><img src="img/icon_adv.svg" class="icon-img"><span>冒険</span></button>
+        <button id="action-rest" class="dock-btn"><img src="img/icon_rest.svg" class="icon-img"><span>休む</span></button>
+        <button id="btn-collection" class="dock-btn spec"><img src="img/icon_book.svg" class="icon-img"><span>図鑑</span></button>
+      </nav>
+    </main>
+
+    <!-- Collection Screen -->
+    <main id="screen-collection" class="screen">
+      <header class="coll-header">
+        <h2>図鑑</h2>
+        <button id="btn-main" class="close-btn">✖ 戻る</button>
+      </header>
+      <div class="coll-tabs">
+        <button id="tab-crab" class="coll-tab active">カニ</button>
+        <button id="tab-food" class="coll-tab">エサ</button>
+      </div>
+      <div id="grid-crab" class="collection-grid"></div>
+      <div id="grid-food" class="collection-grid" style="display: none;"></div>
+      <div id="collection-details" class="collection-details" style="display: none;">
+        <button id="btn-close-details" class="close-btn">✖</button>
+        <img id="detail-image" src="" alt="カニ">
+        <h3 id="detail-name"></h3>
+        <p id="detail-desc"></p>
+      </div>
+    </main>
+
+    <!-- Death Modal -->
+    <div id="death-modal" class="modal" style="display: none;">
+      <div class="modal-content">
+        <h2 class="death-title">💀 突然の死 💀</h2>
+        <p>死因：<strong id="death-cause"></strong></p>
+        <p>レベル <span id="death-level"></span> で倒れてしまった...</p>
+        <p class="death-note">しかし、この経験は次の世代に引き継がれる！<br>（最大HPボーナス +<span id="death-bonus"></span>）</p>
+        <button id="btn-restart" class="action-btn adventure" style="margin: 0 auto;">次の世代へ</button>
+      </div>
+    </div>
+
+    <!-- Adventure Modal -->
+    <div id="adv-modal" class="modal" style="display: none;">
+      <div class="modal-content" style="max-height: 80vh; overflow-y: auto;">
+        <h2 class="death-title" style="color: #0077b6;">⚓ 冒険に出る ⚓</h2>
+        <p>どこへ向かう？<br>（行き先によってリスクと報酬変化！）</p>
+        <div id="adv-list" style="display:flex; flex-direction:column; gap:10px; margin-top:20px;"></div>
+        <button id="btn-close-adv" class="action-btn" style="margin: 20px auto 0; background: #aaa; box-shadow: 0 4px 0 #666;">やめる</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
